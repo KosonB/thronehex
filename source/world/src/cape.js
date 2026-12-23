@@ -1,0 +1,28 @@
+// A cape of cloth: 13 x 18 knots with threads between them. Weight, wind, the speed of the ride, and the back of the horse decide where it lies.
+import { clamp, mix } from './land.js'; import { put } from './rig.js';
+export const W = 13, H = 18; const N = W * H, STEP = 1 / 100;
+const REST = []; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const u = i / (W - 1) * 2 - 1, t = j / (H - 1), wide = .125 + .175 * Math.pow(t, .7); REST.push([-.105 + .075 * u * u * (1 - t) - .10 * t, 1.356 - .010 * u * u - .66 * t, u * wide]); }
+const THREADS = []; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const a = j * W + i, add = (x, y, s) => { if (x >= 0 && x < W && y < H) { const b = y * W + x; THREADS.push([a, b, Math.hypot(REST[a][0] - REST[b][0], REST[a][1] - REST[b][1], REST[a][2] - REST[b][2]), s]); } }; add(i + 1, j, 1); add(i, j + 1, 1); add(i + 1, j + 1, .7); add(i - 1, j + 1, .7); add(i + 2, j, .22); add(i, j + 2, .30); }
+export class Cape {
+  constructor() { this.p = new Float32Array(N * 3); this.q = new Float32Array(N * 3); this.n = new Float32Array(N * 3); this.out = new Float32Array(N * 8); this.left = 0; this.fresh = true; }
+  // M: the place of the rider in the world (forward, up, side, position, scale); rig: his bones
+  step(dt, M, rig, t, wind) {
+    const w = m => p => { const q = put(m, p); return [M.p[0] + (M.f[0] * q[0] + M.s[0] * q[2]) * M.k, M.p[1] + q[1] * M.k, M.p[2] + (M.f[2] * q[0] + M.s[2] * q[2]) * M.k]; }, chest = w(rig.chest), P = this.p, Q = this.q, k = M.k;
+    if (this.fresh || Math.hypot(P[0] - M.p[0], P[2] - M.p[2]) > 6) { REST.forEach((r, i) => { const a = chest(r); P.set(a, i * 3); Q.set(a, i * 3); }); this.fresh = false; }
+    const pins = []; for (let i = 0; i < W; i++) pins.push(chest(REST[i])); const old = Array.from({length: W}, (_, i) => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]); this.left = Math.min(this.left + dt, STEP * 5); const n = Math.floor(this.left / STEP); this.left -= n * STEP;
+    // what is under the cape, as eggs in the measures of the rider: his back, the saddle, the croup
+    const eggs = [[rig.chest, -.022, 1.262, 0, .118, .135, .150], [rig.chest, -.028, 1.150, 0, .108, .11, .128], [rig.body, -.19, 1.02, 0, .085, .09, .125], [rig.body, -.335, .875, 0, .215, .180, .205], [rig.body, -.10, .82, 0, .30, .195, .225]].map(([m, x, y, z, a, b, c]) => [chest === m ? 0 : w(m)([x, y, z]), a * k, b * k, c * k]);
+    for (let s = 1; s <= n; s++) {
+      const e = s / n; for (let i = 0; i < W; i++) for (let c = 0; c < 3; c++) { P[i * 3 + c] = mix(old[i][c], pins[i][c], e); Q[i * 3 + c] = P[i * 3 + c]; }
+      for (let i = W; i < N; i++) { const o = i * 3, x = P[o], y = P[o + 1], z = P[o + 2], j = Math.floor(i / W), g = Math.sin(t * 2.1 + x * 1.7 + z * 1.3) * .5 + Math.sin(t * 5.3 + z * 3.1 + j * .4) * .3 + Math.sin(t * 9.7 + i * .7) * .16; let vx = (x - Q[o]) * .986, vy = (y - Q[o + 1]) * .986, vz = (z - Q[o + 2]) * .986;
+        // the air pushes on the cloth where it stands across it
+        const nx = this.n[o], ny = this.n[o + 1], nz = this.n[o + 2], ax = wind[0] * (1 + g * .55) - vx / STEP, ay = wind[1] + g * .5 - vy / STEP, az = wind[2] * (1 + g * .55) + g * .35 - vz / STEP, f = (ax * nx + ay * ny + az * nz) * 1.55; Q[o] = x; Q[o + 1] = y; Q[o + 2] = z; P[o] = x + vx + nx * f * STEP * STEP * 2.1; P[o + 1] = y + vy + (ny * f * 2.1 - 8.6) * STEP * STEP; P[o + 2] = z + vz + nz * f * STEP * STEP * 2.1; }
+      for (let r = 0; r < 9; r++) for (const [a, b, l0, st] of THREADS) { const A = a * 3, B = b * 3, dx = P[B] - P[A], dy = P[B + 1] - P[A + 1], dz = P[B + 2] - P[A + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, l = l0 * k, wa = a < W ? 0 : 1, wb = b < W ? 0 : 1; if (!(wa + wb)) continue; const f = (d - l) / d * st / (wa + wb) * (d < l && st < .5 ? .4 : 1); P[A] += dx * f * wa; P[A + 1] += dy * f * wa; P[A + 2] += dz * f * wa; P[B] -= dx * f * wb; P[B + 1] -= dy * f * wb; P[B + 2] -= dz * f * wb; }
+      for (let i = W; i < N; i++) { const o = i * 3; for (const [c, a, b, d] of eggs) { const dx = P[o] - c[0], dy = P[o + 1] - c[1], dz = P[o + 2] - c[2], x = (dx * M.f[0] + dz * M.f[2]) / a, y = dy / b, z = (dx * M.s[0] + dz * M.s[2]) / d, q = x * x + y * y + z * z; if (q < 1 && q > 1e-5) { const m = 1 / Math.sqrt(q) - 1; P[o] += dx * m; P[o + 1] += dy * m; P[o + 2] += dz * m; Q[o] = mix(Q[o], P[o], .35); Q[o + 1] = mix(Q[o + 1], P[o + 1], .35); Q[o + 2] = mix(Q[o + 2], P[o + 2], .35); } } if (P[o + 1] < M.p[1] + .05) P[o + 1] = M.p[1] + .05; }
+      if (s === n || s % 2 === 0) this.normals();
+    }
+    for (let i = 0; i < N; i++) { const o = i * 8; this.out[o] = P[i * 3]; this.out[o + 1] = P[i * 3 + 1]; this.out[o + 2] = P[i * 3 + 2]; this.out[o + 3] = this.n[i * 3]; this.out[o + 4] = this.n[i * 3 + 1]; this.out[o + 5] = this.n[i * 3 + 2]; this.out[o + 6] = i % W / (W - 1); this.out[o + 7] = Math.floor(i / W) / (H - 1); }
+  }
+  normals() { const P = this.p, n = this.n; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const l = (j * W + Math.max(0, i - 1)) * 3, r = (j * W + Math.min(W - 1, i + 1)) * 3, u = (Math.max(0, j - 1) * W + i) * 3, d = (Math.min(H - 1, j + 1) * W + i) * 3, ax = P[r] - P[l], ay = P[r + 1] - P[l + 1], az = P[r + 2] - P[l + 2], bx = P[d] - P[u], by = P[d + 1] - P[u + 1], bz = P[d + 2] - P[u + 2], x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx, m = Math.hypot(x, y, z) || 1, o = (j * W + i) * 3; n[o] = x / m; n[o + 1] = y / m; n[o + 2] = z / m; } }
+}
+export const FACES = (() => { const f = []; for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const a = j * W + i; f.push(a, a + 1, a + W, a + 1, a + W + 1, a + W); } return new Uint16Array(f); })();

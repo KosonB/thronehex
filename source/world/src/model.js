@@ -1,0 +1,43 @@
+// Bodies of the three-dimensional kind: the rider with bones, his cape, and (still) things that are made in Blender too.
+import * as G from './gl.js'; import { COMMON, SHADOW, TORCH } from './shaders.js'; import { W, H, FACES } from './cape.js'; import { unpacked } from './things.js';
+export const NOISE = `uniform sampler3D uNoise;float n3(vec3 x){vec3 i=floor(x),f=x-i;return texture(uNoise,(i+f*f*(3.-2.*f)+.5)/32.).r;}
+vec3 bump(vec3 N,vec3 r,float s,float k){vec2 e=vec2(.35,0.)/s;float a=n3(r*s);vec3 g=vec3(n3((r+e.xyy)*s)-a,n3((r+e.yxy)*s)-a,n3((r+e.yyx)*s)-a);return normalize(N-(g-N*dot(g,N))*k);}
+vec3 sky(vec3 d,float rough){float y=d.y;vec3 c=mix(uFogC,uSkyT*1.15,smoothstep(0.,.65+rough*.3,y));vec3 g=(uAmb*.35+uFogC*.10)*vec3(.55,.60,.40);return mix(g,c,smoothstep(-.12-rough*.35,.10+rough*.35,y));}
+// light on a thing: how rough, how much metal
+vec3 lit(vec3 c,vec3 N,vec3 V,float rough,float metal,float s,vec3 w,float sheen){float nl=max(dot(N,uSun),0.),nv=max(dot(N,V),.03);vec3 Hv=normalize(uSun+V);float nh=max(dot(N,Hv),0.),a=rough*rough,d=nh*nh*(a*a-1.)+1.,D=a*a/(3.1416*d*d),vis=.25/max(mix(nl*nv,1.,.12)+a*.4,.05);vec3 F0=mix(vec3(.04),c,metal),F=F0+(1.-F0)*pow(1.-max(dot(Hv,V),0.),5.);vec3 dif=c*(1.-metal);float up=N.y*.5+.5;vec3 o=dif*(uAmb*(.42+.85*up)+uSunC*nl*s+torch(w)*1.1);o+=uSunC*nl*s*F*min(D*vis,7.);vec3 R=reflect(-V,N);vec3 Fr=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);o+=sky(R,rough)*Fr*mix(1.,1.,metal)*(.35+.65*up);o+=torch(w)*F0*pow(max(dot(R,normalize(uTorch.xyz-w+vec3(0,.9,0))),0.),mix(40.,4.,rough))*2.;o+=sheen*c*pow(1.-nv,2.5)*(uAmb+uSunC*s*.5);return o;}`;
+const SKIN = `in vec3 aP;in vec2 aB;in vec3 aN;in float aW;in vec4 aC;uniform vec4 uBone[81];uniform mat4 uModel;uniform vec4 uMove;
+// the long cloth on the horse is not stiff: it swings with the steps
+vec3 cloth(vec3 p,float m){if(abs(m-1.)>.1||p.y>.93||p.x>.215)return p;float d=(.93-p.y);float s=sign(p.z);float a=sin(p.x*11.+uMove.x*6.283+s)*.6+sin(p.x*23.-uMove.x*12.57+p.y*9.)*.3;p.z+=s*(a*.5+.35)*d*d*.42*uMove.y+s*sin(uMove.z*1.3+p.x*5.)*d*d*.03;p.x-=d*d*.35*uMove.y*(1.+.4*sin(uMove.x*6.283+p.x*4.));p.y+=d*d*.18*uMove.y*(a+.3);return p;}
+vec3 mv(int b,vec3 p){return vec3(dot(uBone[b*3],vec4(p,1.)),dot(uBone[b*3+1],vec4(p,1.)),dot(uBone[b*3+2],vec4(p,1.)));}vec3 md(int b,vec3 p){return vec3(dot(uBone[b*3].xyz,p),dot(uBone[b*3+1].xyz,p),dot(uBone[b*3+2].xyz,p));}`;
+const BODY_V = `${COMMON}${SKIN}out vec3 vW,vN,vR;out vec3 vC;flat out float vM;void main(){vec3 p=cloth(aP/8192.,floor(aC.a*255.+.5));int a=int(aB.x+.5),b=int(aB.y+.5);vec3 q=mix(mv(b,p),mv(a,p),aW),n=mix(md(b,aN),md(a,aN),aW);vec4 w=uModel*vec4(q,1.);vW=w.xyz;vN=mat3(uModel)*n;vR=p;vC=aC.rgb;vM=floor(aC.a*255.+.5);gl_Position=uVP*w;}`;
+const BODY_F = `${COMMON}${SHADOW}${TORCH}in vec3 vW,vN,vR;in vec3 vC;flat in float vM;uniform vec3 uTeam;uniform sampler2D uCloth;out vec4 o;${NOISE}
+void main(){vec3 N=normalize(vN),V=normalize(uEye-vW);if(!gl_FrontFacing)N=-N;vec3 c=vC*vC;float s=shade(vW+N*.03,.0011),r=.6,m=0.,sh=0.;vec3 em=vec3(0.);float k=vM;vec3 q=vR;
+if(k<.5){r=.52;N=bump(N,q,90.,.30);c*=.8+.45*n3(q*60.);}
+else if(k<1.5){float ao=dot(vC,vec3(.33))/.37;c=uTeam*uTeam*min(ao*ao,1.2)*.9;bool sh_=q.z>.238&&q.x>-.07;vec2 g=q.xy*17.;g.x+=mod(floor(g.y),2.)*.5;vec2 f=abs(fract(g)-.5);float d=max(f.x*.866+f.y*.5,f.y);float ringy=smoothstep(.13,.15,d)*(1.-smoothstep(.19,.21,d));if(!sh_)c=mix(c,vec3(.78,.50,.14)*min(ao,1.1),ringy*.85);vec2 bc=sh_?vec2(.060,1.108):vec2(-.285,.735);float bs=sh_?.205:.225;vec2 bu=vec2((q.x-bc.x)*sign(q.z)/bs+.5,(bc.y-q.y)/(bs*1.16)+.5);if(bu.x>0.&&bu.x<1.&&bu.y>0.&&bu.y<1.){vec4 a=texture(uCloth,vec2((bu.x*.74+.13+5.)/8.,bu.y*.572+.2));vec3 gold=a.rgb*a.rgb;float in_=sh_?smoothstep(.25,.5,a.r):step(max(abs(bu.x-.5)*1.9,abs(bu.y-.5)*1.9)+max(bu.y-.55,0.)*max(abs(bu.x-.5)*4.4-.35,0.)*2.,.94);c=mix(c,gold*min(ao*1.15,1.1),in_);}N=normalize(N+vec3(sin(q.x*900.),sin(q.y*900.),0.)*.05);N=bump(N,q,14.,.22);r=.86;sh=.55;}
+else if(k<2.5){r=.27+.18*n3(q*70.);m=1.;c=vec3(1.,.66,.22)*(.45+.75*dot(vC,vec3(.33)));N=bump(N,q,55.,.08);}
+else if(k<3.5){float w=n3(q*vec3(28.,60.,28.));r=.20+.22*w+.10*n3(q*160.);m=1.;c=vC*vC*1.05*(.80+.25*w);N=bump(N,q,34.,.045);}
+else if(k<4.5){em=c*(1.1+uNight*1.6+.25*sin(uTime*2.1));r=.12;}
+else if(k<5.5){r=.85;sh=.4;N=bump(N,q,120.,.22);c*=.82+.36*n3(q*40.);}
+else if(k<6.5){float f=n3(q*vec3(70.,34.,150.)),b=n3(q*6.);c*=(.74+.30*f+.26*b);N=normalize(N+(vec3(f,n3(q*vec3(60.,30.,140.)+7.),n3(q*vec3(80.,36.,150.)+3.))-.5)*.16);r=.40+.18*b;sh=.45;}
+else if(k<7.5){float f=n3(q*vec3(40.,9.,190.));c*=.65+.7*f;r=.38;sh=.6;N=normalize(N+(vec3(f,0.,n3(q*vec3(50.,8.,200.)+5.))-.5)*.5);}
+else if(k<8.5){vec2 g=q.xy*vec2(150.,170.);g.x+=mod(floor(g.y),2.)*.5;vec2 f=fract(g)-.5;c*=.35+smoothstep(.45,.2,length(f));m=.9;r=.35;}
+else if(k<9.5){r=.42;c*=.75+.4*n3(q*vec3(20.,200.,20.));}else{r=.06;c=vec3(.004,.003,.003);}
+o=vec4(fog(lit(c,N,V,r,m,s,vW,sh)+em,vW),1.);}`;
+const BODY_D = `${COMMON}${SKIN}void main(){vec3 p=cloth(aP/8192.,floor(aC.a*255.+.5));vec3 q=mix(mv(int(aB.y+.5),p),mv(int(aB.x+.5),p),aW);gl_Position=uLVP*uModel*vec4(q,1.);}`;
+const CAPE_V = `in vec3 aP;in vec3 aN;in vec2 aU;${COMMON}out vec3 vW,vN;out vec2 vU;void main(){vW=aP;vN=aN;vU=aU;gl_Position=uVP*vec4(aP,1.);}`;
+const CAPE_F = `${COMMON}${SHADOW}${TORCH}in vec3 vW,vN;in vec2 vU;uniform vec3 uTeam;uniform sampler2D uCloth;out vec4 o;${NOISE}
+void main(){vec3 N=normalize(vN),V=normalize(uEye-vW);bool in_=dot(N,V)<0.;if(in_)N=-N;vec2 u=vU;float s=shade(vW+N*.035,.0011);vec3 q=vec3(u*vec2(.5,.72),0.);vec3 c=uTeam*uTeam*(in_?.42:.95);
+float e=min(min(u.x,1.-u.x)*.62,(1.-u.y)*.72);float hem=1.-smoothstep(.030,.034,e),line=smoothstep(.044,.047,e)*(1.-smoothstep(.052,.055,e));vec2 z=vec2((u.x-.5)/.46+.5,(u.y-.60)/.40+.5);vec4 a=texture(uCloth,vec2((clamp(z.x,.0,1.)*.62+.19+5.)/8.,clamp(z.y,0.,1.)*.62+.19));float sign=(!in_&&z.x>0.&&z.x<1.&&z.y>0.&&z.y<1.)?smoothstep(.12,.30,max(a.r-a.b*.9,0.))*step(.5,a.a):0.;
+vec3 gold=vec3(.95,.58,.17);float g=max(max(hem,line),sign*.0);c=mix(c,gold*(.55+.35*n3(q*900.)),g*(in_?.35:1.));N=normalize(N+vec3(sin(u.x*1500.),sin(u.y*1900.),0.)*.035);N=bump(N,q,60.,.16);float through=max(dot(-N,uSun),0.)*.30;
+vec3 col=lit(c,N,V,g>.5?.42:.80,g>.5?.6:0.,s,vW,.65)+c*uSunC*through*s;o=vec4(fog(col,vW),1.);}`;
+const CAPE_D = `in vec3 aP;${COMMON}void main(){gl_Position=uLVP*vec4(aP,1.);}`;
+export class Models {
+  constructor(gl) { this.gl = gl; const a = ['aP', 'aB', 'aN', 'aW', 'aC']; this.body = G.program(gl, BODY_V, BODY_F, a); this.bodyD = G.program(gl, BODY_D, 'void main(){}', a); this.cape = G.program(gl, CAPE_V, CAPE_F, ['aP', 'aN', 'aU']); this.capeD = G.program(gl, CAPE_D, 'void main(){}', ['aP']); this.capeB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.capeB); gl.bufferData(gl.ARRAY_BUFFER, W * H * 32, gl.DYNAMIC_DRAW); this.capeI = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.capeI); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, FACES, gl.STATIC_DRAW); this.kept = {}; }
+  async load(name, tag) { return this.kept[name] ??= unpacked(name, tag).then(b => { const gl = this.gl, [n, k] = new Uint32Array(b, 0, 2), v = G.buffer(gl, new Uint8Array(b, 8, n * 16)), i = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(b.slice(8 + n * 16)), gl.STATIC_DRAW); return {v, i, k}; }); }
+  bind(m) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, m.v); [[3, gl.SHORT, false, 0], [2, gl.UNSIGNED_BYTE, false, 6], [3, gl.BYTE, true, 8], [1, gl.UNSIGNED_BYTE, true, 11], [4, gl.UNSIGNED_BYTE, true, 12]].forEach(([n, t, norm, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, norm, 16, off); gl.vertexAttribDivisor(i, 0); }); for (let i = 5; i < 8; i++) gl.disableVertexAttribArray(i); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); }
+  // r: {mesh, bones, model, cape: numbers or null, team}
+  draw(r, U, deep) {
+    const gl = this.gl, o = {...U, uBone: r.bones, uModel: r.model, uTeam: r.team, uMove: r.move}, p = deep ? this.bodyD : this.body; p.use(o); this.bind(r.mesh); gl.drawElements(gl.TRIANGLES, r.mesh.k, gl.UNSIGNED_SHORT, 0); if (!r.cape) return;
+    (deep ? this.capeD : this.cape).use(o); gl.bindBuffer(gl.ARRAY_BUFFER, this.capeB); if (deep) gl.bufferSubData(gl.ARRAY_BUFFER, 0, r.cape); [[3, 0], [3, 12], [2, 24]].forEach(([n, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, off); gl.vertexAttribDivisor(i, 0); }); for (let i = 3; i < 8; i++) gl.disableVertexAttribArray(i); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.capeI); gl.drawElements(gl.TRIANGLES, FACES.length, gl.UNSIGNED_SHORT, 0);
+  }
+}

@@ -1,0 +1,19 @@
+// Where the eye stands at every row of the way.
+import { mix, clamp, smooth, rowOf, roadX, zOf, PLACES } from './land.js';
+// [row, turn (degrees), down (degrees), distance, look beside the road, look ahead, look height]
+const P = PLACES, S0 = P.throne.x - roadX(6), EYE = [
+  [0, 7, 10, 13.4, S0, 3.6, 2.9], [6, 7, 10, 13.4, S0, 3.6, 2.9], [9, -20, 11, 11.5, S0 * .35, 2.6, 1.8], [14, -76, 14, 10, -.6, .6, 1.35], [19, -100, 14, 9.4, -.4, .1, 1.35],
+  [P.castle.row - 6, -84, 20, 14.5, -2.2, 3.4, 1.7], [P.castle.row - 1, -78, 22, 15.5, -2.6, 2.8, 1.8], [rowOf(5.2), -102, 14, 9.6, -.4, .1, 1.35], [rowOf(6.6), -96, 15, 10, -.5, .4, 1.4],
+  [P.battle.row - 6, -82, 24, 15, -2.6, 3.8, 1.2], [P.battle.row - 1, -78, 25, 15.5, -3, 3.4, 1.2], [rowOf(10.4), -101, 14, 9.8, -.4, .1, 1.35], [P.siege.row - 6, -84, 19, 16.5, -3, 3.4, 2.1], [P.siege.row - 1, -78, 20, 17, -3.4, 2.8, 2.1], [rowOf(15.6), -103, 14, 9.8, -.4, .1, 1.35],
+  [P.night.row - 6, -82, 21, 13.5, -2.4, 2.8, 1.2], [P.night.row - 1, -76, 22, 14, -2.8, 2.4, 1.2], [rowOf(20.4), -99, 14, 10, -.4, .1, 1.4], [P.war.row - 7, -80, 31, 21, -6.4, 3.6, .8], [P.war.row - 1, -74, 32, 21.5, -6.8, 2.8, .8], [rowOf(24.4), -98, 13, 9.8, -.4, .1, 1.4], [rowOf(26), -86, 13, 10.6, -.4, 1, 1.6], [rowOf(27.2), -34, 12, 13.5, 0, 5, 2.6],
+  [P.king.row - 4, -13, 9, 13.5, 0, 7, 3], [P.king.row + 3, -8, 13, 13.5, 0, 6, 2.2], [P.end.row - 7, 6, 12, 14, 0, 6, 3.4], [P.end.row - 3, 4, 12, 13.8, .3, 4.5, 3.9], [260, 4, 12, 13.8, .3, 4.5, 3.9]];
+export function eyeAt(row) { let i = 0; while (i < EYE.length - 2 && row > EYE[i + 1][0]) i++; const a = EYE[i], b = EYE[i + 1], t = clamp((row - a[0]) / (b[0] - a[0])), k = t * t * (3 - 2 * t); return a.map((v, j) => mix(v, b[j], k)); }
+// On a phone held upright less fits beside each other: farther away, and the place itself in the middle.
+const TALL = [[0, 0, 1.30], [8, 0, 1.30], [15, -.4, 1.12], [P.castle.row - 10, -.4, 1.12], [P.castle.row - 3, -2, 1.42], [P.castle.row + 4, -.4, 1.12], [P.battle.row - 9, -.4, 1.12], [P.battle.row - 3, -2, 1.38], [P.battle.row + 5, -.4, 1.12], [P.siege.row - 9, -.4, 1.12], [P.siege.row - 3, -2.4, 1.42], [P.siege.row + 5, -.4, 1.12], [P.night.row - 9, -.4, 1.12], [P.night.row - 3, -2, 1.32], [P.night.row + 5, -.4, 1.12], [P.war.row - 9, -.4, 1.12], [P.war.row - 3, -2.5, 1.35], [P.war.row + 6, -.4, 1.12], [176, 0, 1.22], [186, 0, 1.22], [191, 0, 1.4], [300, 0, 1.4]];
+const tallAt = row => { let i = 0; while (i < TALL.length - 2 && row > TALL[i + 1][0]) i++; const a = TALL[i], b = TALL[i + 1], t = clamp((row - a[0]) / (b[0] - a[0])), k = t * t * (3 - 2 * t); return [mix(a[1], b[1], k), mix(a[2], b[2], k)]; };
+// On a wide screen the words stand on the left: there the eye looks a little behind, so that the place comes to the right of them.
+const WIDE = [[P.castle.row, 4.6, 9], [P.siege.row, 1.2, 8]], wideAt = row => WIDE.reduce((a, [r, k, w]) => a + k * smooth(w, 2.5, Math.abs(row - r)), 0);
+export function camera(row, tall, wob, over, fly = 0) {      // fly: high above the land, from 0 to 1      // over: another eye of the same kind and how much of it (a game in the page)
+  let [, turn, down, dist, side, ahead, high] = eyeAt(row), T = tall ? tallAt(row) : [0, 1], x = roadX(row) + side + T[0], z = zOf(row) - ahead + wideAt(row) * (tall ? .5 : 1); if (over && over.k > 0) { const o = over; x = mix(x, o.x, o.k); z = mix(z, o.z, o.k); turn = mix(turn, o.turn, o.k); down = mix(down, o.down, o.k); dist = mix(dist, tall ? o.tall : o.dist, o.k); high = mix(high, o.high, o.k); }
+  down += (34 - down) * .7 * fly; const k = mix(T[1], 1, over?.k || 0) * (1 + .8 * fly), a = (turn + wob[0]) * Math.PI / 180, d = (down + wob[1]) * Math.PI / 180, r = dist * k, at = [x, high, z]; return {at, r, eye: [x - Math.sin(a) * Math.cos(d) * r, high + Math.sin(d) * r, z + Math.cos(a) * Math.cos(d) * r]};
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thronehex: twenty-eight days to the throne</title>
+<meta name="description" content="Ride through the world of Thronehex. Choose a banner, raise a castle, win a battle, break a wall and sit down on the throne. A kingdom strategy game on hexagons for Android and the Solana Seeker.">
+<meta name="theme-color" content="#120d16">
+<link rel="canonical" href="https://thronehex.com/">
+<link rel="icon" type="image/png" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Thronehex"><meta property="og:url" content="https://thronehex.com/">
+<meta property="og:title" content="Thronehex: twenty-eight days to the throne"><meta property="og:description" content="Choose a banner and ride. The whole site is a world you play.">
+<meta property="og:image" content="https://thronehex.com/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@thronehex">
+<link rel="preload" href="a/throne.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="world.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Thronehex","url":"https://thronehex.com/","image":"https://thronehex.com/img/share.jpg","description":"A kingdom strategy game on hexagons, from old Romanian fairy tales.","genre":["Strategy","Turn-based"],"gamePlatform":["Android","Solana Seeker"],"applicationCategory":"Game","operatingSystem":"Android","publisher":{"@type":"Organization","name":"KOSON ASSETS","url":"https://kosonm.itch.io"},"sameAs":["https://x.com/thronehex","https://github.com/KosonB/thronehex"]}</script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="load"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="gems"></g></svg><p id="loadsay">The land is rising</p><p class="plain"><a href="book.html">Read it as a plain page</a></p></div>
+
+<header id="top">
+  <a class="mark" href="#throne" aria-label="Thronehex, to the beginning"><img src="img/icon.png" alt="" width="40" height="40"></a>
+  <div id="sun" role="img" aria-label="Day 1 of 28"><svg viewBox="0 -8 120 46" aria-hidden="true"><path d="M8 30 A 58 58 0 0 1 112 30" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><g id="dot"><circle r="5.5" fill="#ffd76a"/><circle r="9" fill="#ffd76a" opacity=".25"/></g></svg><b><span id="day">1</span></b></div>
+  <ol id="seals" aria-label="Your seals"></ol>
+  <button id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="no" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button id="menu" aria-expanded="false" aria-controls="everywhere">Menu</button>
+</header>
+
+<main id="way">
+  <section class="stop wide" id="throne" data-from="0" data-to="11.5">
+    <h1><img src="img/logo.webp" alt="Thronehex" width="900" height="560"></h1>
+    <p class="what">A turn-based kingdom strategy game on hexagons</p>
+    <p class="out"><a class="demo" href="https://kosonm.itch.io/thronehex" target="_blank" rel="noopener">Out now: play the free demo</a></p>
+    <p class="lead">The throne is empty. Whose banner do you carry?</p>
+    <div id="banners" role="group" aria-label="Choose your banner"></div>
+    <p class="hint" id="ride">Scroll to ride<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></p>
+  </section>
+
+  <section class="stop" id="days" data-from="15" data-to="22.5">
+    <h2>You have <span class="one">twenty-eight</span> days.</h2>
+    <p>Then the Ogre King comes down from the hills with everything that has teeth. Until that evening you have one hero, a few steps a day, and a castle that is still a village.</p>
+    <p>Six seals lie along the road. Win them, and you will be king.</p>
+    <p class="hint">Touch the land. It answers.</p>
+  </section>
+
+  <section class="stop" id="castle" data-from="25.5" data-to="33.5">
+    <h2>Raise a village into a city.</h2>
+    <p id="castlesay">One building a day. Every one of them brings something: troops, gold, spells, or a wall when you need it.</p>
+    <p><button class="go" id="build">Build the Barracks</button></p>
+  </section>
+
+  <section class="stop" id="hand" data-from="38.5" data-to="47">
+    <h2>In your hand, it is a whole kingdom.</h2>
+    <p>Every kingdom is a new land, and every day a few decisions. These are real screenshots.</p>
+    <div class="phone"><div id="screens" tabindex="0" aria-label="Screenshots, swipe to see more"></div><button id="before" aria-label="The one before"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="after" aria-label="The next one"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div></div>
+  </section>
+
+  <section class="stop" id="battle" data-from="53.5" data-to="62">
+    <h2>Hold them from the front. Strike from behind.</h2>
+    <p>Everybody looks at the nearest enemy only. Whoever strikes from behind does 45% more damage, and nobody strikes back.</p>
+    <p><button class="go" id="fight">Lead this battle</button></p>
+  </section>
+
+  <section class="stop" id="siege" data-from="82.5" data-to="91">
+    <h2>In your way stands a wall.</h2>
+    <p>Bring a catapult. Pull it back, aim, and let go. Break the gate and the castle is yours.</p>
+    <p><button class="go" id="throw">Load the catapult</button></p>
+  </section>
+
+  <section class="stop" id="night" data-from="112" data-to="121.5">
+    <h2>Something stands in the dark.</h2>
+    <p id="nightsay">Eight creatures from old Romanian fairy tales are here. There are 67 in the game, and every one has a gift.</p>
+    <div id="beast" aria-live="polite"></div>
+    <p><button class="go" id="light">Light a torch</button></p>
+  </section>
+
+  <section class="stop" id="war" data-from="137" data-to="146.5">
+    <h2>127 castles. Five banners. One week.</h2>
+    <p>The War of the Banners is open to all players. This is the real map, live from our server <span id="warwhen">right now</span>.</p>
+    <div id="counts"></div>
+    <p class="hint" id="warsay">Touch a castle.</p>
+  </section>
+
+  <section class="stop" id="more" data-from="152" data-to="161">
+    <h2>And when you have won, it begins again.</h2>
+    <ul class="facts">
+      <li><b>25 heroes</b> in five classes, 13 skills, 21 spells</li>
+      <li><b>The Five Banners</b>, a tale in sixteen chapters</li>
+      <li><b>Night of the Wolves</b>, twelve fights until dawn, a new night every day</li>
+      <li><b>Trials</b>, the same army for everybody, a new one every day</li>
+      <li><b>With friends</b>, two to four kings at one table</li>
+      <li><b>Offline too.</b> No account, no ads</li>
+    </ul>
+  </section>
+
+  <section class="stop" id="king" data-from="171" data-to="182">
+    <h2 id="kinghead">He has come.</h2>
+    <p id="kingsay">He is greedy and strong, but not clever. You have had four weeks to be clever.</p>
+    <p><button class="go" id="stand">Stand your ground</button></p>
+  </section>
+
+  <section class="stop wide" id="crown" data-from="189" data-to="999">
+    <div class="head"><h2>The throne is yours.</h2>
+    <p class="lead" id="crownsay"></p></div>
+    <button id="secret" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a3 3 0 0 1 3 3v2h-4v10a3 3 0 0 1-3 3H5a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3m5 5h3m-3 4h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the secret of the six seals</button>
+    <div class="row"><a class="go" href="https://kosonm.itch.io/thronehex" target="_blank" rel="noopener">Play the free demo</a><button class="go two" id="picture">Make my picture</button><a class="go two" id="post" target="_blank" rel="noopener">Share on X</a><button class="go two" id="fly">Fly over my land</button></div>
+    <nav class="links" aria-label="Thronehex everywhere" id="linksend"></nav>
+  </section>
+</main>
+
+<p id="toast" role="status"></p>
+<div id="game" tabindex="-1" hidden><p id="gamesay" role="status"></p><div class="row"><button class="go two small" id="wait" hidden>Wait</button><button class="go two small" id="leave">Ride on</button></div></div>
+<div id="tags" aria-hidden="true"></div>
+<nav id="stones" aria-label="The way"></nav>
+
+<aside id="everywhere" hidden aria-label="Thronehex everywhere"><div class="in"><button id="shut" aria-label="Close">Close</button><h2>Thronehex everywhere</h2><nav class="links" id="linksmenu"></nav><nav class="places" id="places" aria-label="Ride to"></nav><p class="small"><a href="privacy.html">Privacy</a> <a href="terms.html">Terms of use</a> <a href="mailto:thronehexgame@gmail.com">thronehexgame@gmail.com</a></p><p class="small">Made by KOSON ASSETS in Romania. This page has no trackers and no cookies.</p></div></aside>
+<dialog id="ingame" aria-labelledby="inhead"><div class="shot"><img id="inpic" alt=""></div><div class="tell"><small>In the game</small><h2 id="inhead"></h2><ul class="facts" id="inlist"></ul><div class="row"><button class="go two small" id="inback" aria-label="The one before">Before</button><button class="go two small" id="innext">Next</button><button class="go small" id="inshut">Back to the land</button></div></div></dialog>
+<dialog id="scroll" aria-labelledby="scrollhead"><small>The secret of the six seals</small><h2 id="scrollhead">Never rule alone.</h2><p>Build the <b>Inn</b> on the third day and hire a <b>second hero</b>, later a third. While one of them fights, the others bring in mines, troops and treasures.</p><p>We let two hundred kingdoms play themselves, with all five classes. Of the kings who rode alone, <b>61 in 100</b> took the throne. Of those with company, <b>82 in 100</b>.</p><p class="small">It works for every class, in every kingdom. Do not tell the Ogre King.</p><button class="go" id="scrollshut">I will remember</button></dialog>
+<dialog id="card"><img id="cardpic" alt="Your picture: your banner, your name and the throne"><label for="myname">Your name</label><input id="myname" maxlength="16" autocomplete="off" spellcheck="false" placeholder="King of the hexagons"><div class="row"><button class="go" id="save">Save the picture</button><button class="go two" id="cardshut">Back</button></div></dialog>
+<noscript><style>#load{display:none}.stop{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important}</style></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

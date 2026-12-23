@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thronehex.com/sitemap.xml
