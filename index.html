@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thronehex - a kingdom strategy game on hexagons</title>
+<meta name="description" content="Ride, build, besiege. A kingdom strategy game on hexagons, out of old Romanian fairy tales. Beta 1.0. For Android and Windows, coming to Solana Seeker.">
+<meta name="theme-color" content="#120c1c">
+<meta property="og:title" content="Thronehex"><meta property="og:description" content="The throne is empty. Five banners ride."><meta property="og:type" content="website"><meta property="og:url" content="https://kosonb.github.io/thronehex/"><meta property="og:image" content="https://kosonb.github.io/thronehex/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png"><link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/throne-tall.webp" media="(max-width: 759px)"><link rel="preload" as="image" href="img/throne-wide.webp" media="(min-width: 760px)">
+</head>
+<body>
+<a class="skip" href="#game">Skip to the game</a>
+<header class="scene open">
+<picture><source media="(min-width: 760px)" srcset="img/throne-wide.webp" width="1920" height="1080"><img src="img/throne-tall.webp" width="1000" height="1500" alt="An empty stone throne on a hill at dusk, a torn red cloth over its arm" fetchpriority="high"></picture>
+<div class="words">
+<img src="img/logo.webp" width="960" height="598" alt="Thronehex" class="logo" fetchpriority="high">
+<h1>The throne is empty. Five banners ride.</h1>
+<p>A kingdom strategy game on hexagons, out of old Romanian fairy tales. Ride, build, besiege, and be the one who sits down.</p>
+<p class="state">Beta 1.0. For Android and Windows, coming to Solana Seeker</p>
+</div>
+</header>
+<main id="game">
+<section class="scene charge">
+<picture><source media="(min-width: 760px)" srcset="img/charge-wide.webp" width="1920" height="1080"><img src="img/charge-tall.webp" width="1000" height="1200" alt="Six riders with closed helmets and five coloured banners gallop toward you" loading="lazy" decoding="async"></picture>
+<div class="words"><h2>You have twenty‑eight days</h2><p>Then the Ogre King comes down from the hills with everything that has teeth. Until that evening you have one hero, a few steps a day, and a castle that is still a village.</p></div>
+</section>
+<section class="plain">
+<h2>This is how it looks when you play</h2>
+<p class="quiet">The large pictures on this page are from the opening film. The game itself is drawn by the pixel.</p>
+<ul class="screens">
+<li><div class="shot"><img src="img/screen-map.webp" width="540" height="960" alt="The map: a tree castle in the snow, three riders, mountains and chests" loading="lazy" decoding="async"></div><p><strong>Ride</strong>Every kingdom is a new land: guarded passes, mines, shrines, and people who need help.</p></li>
+<li><div class="shot"><img src="img/screen-town.webp" width="540" height="960" alt="The town with twelve houses in front of the castle" loading="lazy" decoding="async"></div><p><strong>Build</strong>One building a day, from a village to a throne city, and a wall that grows three times.</p></li>
+<li><div class="shot"><img src="img/screen-siege.webp" width="540" height="960" alt="A siege in the evening: attackers in front of a wall with a gate" loading="lazy" decoding="async"></div><p><strong>Fight</strong>Hold them from the front, strike from behind. When a wall is in the way, bring a stone thrower.</p></li>
+<li><div class="shot"><img src="img/screen-choose.webp" width="540" height="960" alt="The page where class and hero are chosen" loading="lazy" decoding="async"></div><p><strong>Lead</strong>Twenty-five heroes, thirteen skills, twenty-one spells. Up to three heroes ride for you.</p></li>
+</ul>
+</section>
+<section class="classes">
+<h2>Five classes, five armies</h2>
+<p>Each has a castle, houses and creatures of its own. Choose a shield.</p>
+<input type="radio" name="class" id="commander" checked><input type="radio" name="class" id="ranger"><input type="radio" name="class" id="mage"><input type="radio" name="class" id="priest"><input type="radio" name="class" id="merchant">
+<div class="crests"><label for="commander"><img src="img/crest-commander.webp" width="120" height="150" alt="" loading="lazy" decoding="async">Commander</label><label for="ranger"><img src="img/crest-ranger.webp" width="124" height="150" alt="" loading="lazy" decoding="async">Ranger</label><label for="mage"><img src="img/crest-mage.webp" width="122" height="150" alt="" loading="lazy" decoding="async">Storm Mage</label><label for="priest"><img src="img/crest-priest.webp" width="123" height="150" alt="" loading="lazy" decoding="async">Priest of the Dawn</label><label for="merchant"><img src="img/crest-merchant.webp" width="120" height="150" alt="" loading="lazy" decoding="async">Merchant Prince</label></div>
+<div class="banner commander">
+  <img src="img/castle-commander.webp" width="452" height="452" alt="The castle of the Commander" class="castle" fetchpriority="low" decoding="async">
+  <div><h3>Commander</h3><p>Steel in the front line, bombards behind it. For those who like it straight.</p><p>Every troop under the Iron Banner strikes harder and stands firmer, and it grows with the hero.</p>
+  <ul class="army"><li><img src="img/unit-axe-barbarian.webp" width="150" height="142" alt="" loading="lazy" decoding="async">Wolf Warrior</li><li><img src="img/unit-bombard.webp" width="80" height="120" alt="" loading="lazy" decoding="async">Bombard</li><li><img src="img/unit-thundergun.webp" width="98" height="140" alt="" loading="lazy" decoding="async">Thunder Gun</li><li><img src="img/unit-zmeu.webp" width="118" height="150" alt="" loading="lazy" decoding="async">Drake Lord</li></ul>
+  <ul class="faces" aria-label="Five heroes of the Commander"><li><img src="img/face-aldric.webp" width="147" height="150" alt="" loading="lazy" decoding="async">Aldric</li><li><img src="img/face-brenna.webp" width="149" height="150" alt="" loading="lazy" decoding="async">Brenna</li><li><img src="img/face-corvin.webp" width="150" height="138" alt="" loading="lazy" decoding="async">Corvin</li><li><img src="img/face-dagna.webp" width="150" height="149" alt="" loading="lazy" decoding="async">Dagna</li><li><img src="img/face-edric.webp" width="144" height="150" alt="" loading="lazy" decoding="async">Edric</li></ul></div>
+</div>
+<div class="banner ranger">
+  <img src="img/castle-ranger.webp" width="452" height="453" alt="The castle of the Ranger" class="castle" fetchpriority="low" decoding="async">
+  <div><h3>Ranger</h3><p>Wolves, outlaws and the old mothers of the woods. Quick, wild, and always first.</p><p>In the first round of a battle nobody can strike back at you.</p>
+  <ul class="army"><li><img src="img/unit-grey-wolf.webp" width="72" height="124" alt="" loading="lazy" decoding="async">Grey Wolf</li><li><img src="img/unit-varcolac.webp" width="117" height="132" alt="" loading="lazy" decoding="async">Werewolf</li><li><img src="img/unit-hill-giant.webp" width="125" height="150" alt="" loading="lazy" decoding="async">Hill Giant</li><li><img src="img/unit-star-stag.webp" width="131" height="150" alt="" loading="lazy" decoding="async">Star Stag</li></ul>
+  <ul class="faces" aria-label="Five heroes of the Ranger"><li><img src="img/face-sylra.webp" width="129" height="150" alt="" loading="lazy" decoding="async">Sylra</li><li><img src="img/face-torben.webp" width="150" height="139" alt="" loading="lazy" decoding="async">Torben</li><li><img src="img/face-wilda.webp" width="146" height="150" alt="" loading="lazy" decoding="async">Wilda</li><li><img src="img/face-kestrel.webp" width="138" height="150" alt="" loading="lazy" decoding="async">Kestrel</li><li><img src="img/face-rowan.webp" width="150" height="144" alt="" loading="lazy" decoding="async">Rowan</li></ul></div>
+</div>
+<div class="banner mage">
+  <img src="img/castle-mage.webp" width="452" height="450" alt="The castle of the Storm Mage" class="castle" fetchpriority="low" decoding="async">
+  <div><h3>Storm Mage</h3><p>He rode a dragon over the clouds. Little lights, ghosts and golems do what he says.</p><p>The strongest spells of all five, and an army that does not need to breathe.</p>
+  <ul class="army"><li><img src="img/unit-chained-ghost.webp" width="98" height="124" alt="" loading="lazy" decoding="async">Chained Ghost</li><li><img src="img/unit-lava-golem.webp" width="150" height="135" alt="" loading="lazy" decoding="async">Lava Golem</li><li><img src="img/unit-crystal-seer.webp" width="110" height="148" alt="" loading="lazy" decoding="async">Fate Weaver</li><li><img src="img/unit-storm-balaur.webp" width="150" height="138" alt="" loading="lazy" decoding="async">Storm Dragon</li></ul>
+  <ul class="faces" aria-label="Five heroes of the Storm Mage"><li><img src="img/face-maelis.webp" width="150" height="143" alt="" loading="lazy" decoding="async">Malric</li><li><img src="img/face-orrin.webp" width="150" height="136" alt="" loading="lazy" decoding="async">Orrin</li><li><img src="img/face-zephra.webp" width="150" height="133" alt="" loading="lazy" decoding="async">Zephra</li><li><img src="img/face-ignar.webp" width="150" height="134" alt="" loading="lazy" decoding="async">Ignar</li><li><img src="img/face-thessaly.webp" width="146" height="150" alt="" loading="lazy" decoding="async">Thessaly</li></ul></div>
+</div>
+<div class="banner priest">
+  <img src="img/castle-priest.webp" width="452" height="452" alt="The castle of the Priest of the Dawn" class="castle" fetchpriority="low" decoding="async">
+  <div><h3>Priest of the Dawn</h3><p>Dancers with bells, giant eagles, fairies of midsummer. The fallen stand up again.</p><p>After every battle more of your people get up and walk on.</p>
+  <ul class="army"><li><img src="img/unit-capra.webp" width="91" height="124" alt="" loading="lazy" decoding="async">Goat Dancer</li><li><img src="img/unit-sanziana.webp" width="75" height="124" alt="" loading="lazy" decoding="async">Midsummer Fairy</li><li><img src="img/unit-pajura.webp" width="150" height="130" alt="" loading="lazy" decoding="async">Giant Eagle</li><li><img src="img/unit-maiastra.webp" width="150" height="148" alt="" loading="lazy" decoding="async">Golden Firebird</li></ul>
+  <ul class="faces" aria-label="Five heroes of the Priest of the Dawn"><li><img src="img/face-osmund.webp" width="150" height="147" alt="" loading="lazy" decoding="async">Rosalind</li><li><img src="img/face-ilva.webp" width="139" height="150" alt="" loading="lazy" decoding="async">Ilva</li><li><img src="img/face-cador.webp" width="150" height="139" alt="" loading="lazy" decoding="async">Cador</li><li><img src="img/face-amara.webp" width="145" height="150" alt="" loading="lazy" decoding="async">Amara</li><li><img src="img/face-hollis.webp" width="150" height="138" alt="" loading="lazy" decoding="async">Hollis</li></ul></div>
+</div>
+<div class="banner merchant">
+  <img src="img/castle-merchant.webp" width="452" height="461" alt="The castle of the Merchant Prince" class="castle" fetchpriority="low" decoding="async">
+  <div><h3>Merchant Prince</h3><p>Salt mines, corsairs, and more gold than all the others together.</p><p>He pays, so they come: more troops, better prices, and a purse that fills by itself.</p>
+  <ul class="army"><li><img src="img/unit-lizard-miner.webp" width="124" height="120" alt="" loading="lazy" decoding="async">Lizard Miner</li><li><img src="img/unit-deck-sailor.webp" width="121" height="148" alt="" loading="lazy" decoding="async">Corsair</li><li><img src="img/unit-stout-axe-dwarf.webp" width="150" height="142" alt="" loading="lazy" decoding="async">Stonebeard Dwarf</li><li><img src="img/unit-valva.webp" width="122" height="150" alt="" loading="lazy" decoding="async">Mountain Queen</li></ul>
+  <ul class="faces" aria-label="Five heroes of the Merchant Prince"><li><img src="img/face-gideon.webp" width="145" height="150" alt="" loading="lazy" decoding="async">Gideon</li><li><img src="img/face-petronella.webp" width="138" height="150" alt="" loading="lazy" decoding="async">Petronella</li><li><img src="img/face-marek.webp" width="145" height="150" alt="" loading="lazy" decoding="async">Marek</li><li><img src="img/face-yusra.webp" width="140" height="150" alt="" loading="lazy" decoding="async">Yusra</li><li><img src="img/face-bartol.webp" width="122" height="150" alt="" loading="lazy" decoding="async">Bartol</li></ul></div>
+</div>
+</section>
+<section class="beasts" aria-labelledby="beasts">
+<div class="plain"><h2 id="beasts">Sixty-seven creatures, and every one of them has a gift</h2></div>
+<ul class="frieze">
+<li><img src="img/werewolf.webp" width="800" height="1200" alt="A werewolf in a torn embroidered shirt howls at the full moon" loading="lazy" decoding="async"><div><img src="img/unit-varcolac.webp" width="117" height="132" alt="The same creature as it stands in the game" class="small" loading="lazy" decoding="async"><h3>Werewolf</h3><p>When the moon turns red, he has been biting it.</p><p class="gift">Strikes a second time with half damage.</p></div></li>
+<li><img src="img/winter-giant.webp" width="800" height="1200" alt="A giant of snow and ice with a crown of frost" loading="lazy" decoding="async"><div><img src="img/unit-crivat.webp" width="119" height="150" alt="The same creature as it stands in the game" class="small" loading="lazy" decoding="async"><h3>Winter Giant</h3><p>He comes from the north, and he does not knock.</p><p class="gift">His cold holds you where you stand.</p></div></li>
+<li><img src="img/water-maiden.webp" width="800" height="1200" alt="A maiden made of green water, white lilies over her face" loading="lazy" decoding="async"><div><img src="img/unit-stima.webp" width="89" height="120" alt="The same creature as it stands in the game" class="small" loading="lazy" decoding="async"><h3>Water Maiden</h3><p>The river takes one every year. She only decides who.</p><p class="gift">Pulls her target one hexagon closer.</p></div></li>
+<li><img src="img/serpent-queen.webp" width="800" height="1200" alt="A serpent queen with three dragon heads before a burning mountain" loading="lazy" decoding="async"><div><img src="img/unit-scorpia.webp" width="107" height="150" alt="The same creature as it stands in the game" class="small" loading="lazy" decoding="async"><h3>Serpent Queen</h3><p>Three heads: one speaks, one listens, one waits until you are tired.</p><p class="gift">Answers every blow, and hits everybody around her.</p></div></li>
+<li><img src="img/giant-eagle.webp" width="800" height="1200" alt="A knight rides a giant eagle over golden clouds" loading="lazy" decoding="async"><div><img src="img/unit-pajura.webp" width="150" height="130" alt="The same creature as it stands in the game" class="small" loading="lazy" decoding="async"><h3>Giant Eagle</h3><p>Carries heroes out of the lower world on her back. It costs meat.</p><p class="gift">Half as much damage again after a long flight.</p></div></li>
+</ul>
+</section>
+<section class="scene siege">
+<picture><source media="(min-width: 760px)" srcset="img/siege-wide.webp" width="1920" height="1080"><img src="img/siege-tall.webp" width="1000" height="1500" alt="Soldiers storm toward a white castle with burning towers at night" loading="lazy" decoding="async"></picture>
+<div class="words"><h2>Raise your walls. You will need them.</h2><p>First a gate, then towers and a ditch, at last hot pitch and shots from the castle itself. The others build them, too.</p></div>
+</section>
+<section class="plain">
+<div class="ways">
+<div><h2>Seven ways to a crown</h2>
+<dl>
+<dt><img src="img/sign-tale.webp" width="112" height="83" alt="" loading="lazy" decoding="async">The Five Banners</dt><dd>A tale in sixteen chapters. Every banner has its own reasons to want that chair.</dd>
+<dt><img src="img/sign-kingdom.webp" width="112" height="108" alt="" loading="lazy" decoding="async">A new kingdom</dt><dd>Another land each time, with one of fourteen long tales of the road, and strangers who wait at your tent in the morning. One of them asks riddles.</dd>
+<dt><img src="img/sign-day.webp" width="112" height="97" alt="" loading="lazy" decoding="async">Map of the day</dt><dd>The same land and the same hero for everybody, until midnight. Points count. So does speed: who beats the Ogre King in the fewest days?</dd>
+<dt><img src="img/unit-grey-wolf.webp" width="72" height="124" alt="" loading="lazy" decoding="async">Night of the Wolves</dt><dd>Twelve fights from dusk to dawn, a gift after each. About ten minutes, and a new night every day.</dd>
+<dt><img src="img/sign-war.webp" width="112" height="111" alt="" loading="lazy" decoding="async">War of the Banners</dt><dd>Your best army besieges the castles of the others. On Sunday evening the banner with the most hexagons takes the throne.</dd>
+<dt><img src="img/unit-guard-captain.webp" width="97" height="148" alt="" loading="lazy" decoding="async">Trials</dt><dd>The school of an old captain: twenty-five battles that teach how to fight, and a new one every day, the same for everybody. All of them can be won. None by accident.</dd>
+<dt><img src="img/sign-throne.webp" width="101" height="112" alt="" loading="lazy" decoding="async">Hall of Kings</dt><dd>A season lasts four weeks and adds up your best of every day. Titles go from Traveller to King, and there is only one King.</dd>
+<dt><img src="img/sign-friends.webp" width="112" height="55" alt="" loading="lazy" decoding="async">With friends</dt><dd>Two to four kings, on one phone or over the same Wi-Fi.</dd>
+</dl>
+<p class="quiet">The war and the hall against players everywhere need our server. It is not open yet; until then you play them against the computer and your own best.</p></div>
+<figure><svg class="war" viewBox="-228 -200 456 400" role="img" aria-label="The map of the war: 127 hexagons in five colours around one crown"><defs><polygon id="h" points="0.0,-18.6 16.1,-9.3 16.1,9.3 0.0,18.6 -16.1,9.3 -16.1,-9.3"/></defs>
+<g class="blue"><use href="#h" x="-208" y="0"/><use href="#h" x="-191" y="30"/><use href="#h" x="-173" y="60"/><use href="#h" x="-156" y="90"/><use href="#h" x="-139" y="120"/><use href="#h" x="-121" y="150"/><use href="#h" x="-104" y="180"/><use href="#h" x="-173" y="0"/><use href="#h" x="-156" y="30"/><use href="#h" x="-139" y="60"/><use href="#h" x="-121" y="90"/><use href="#h" x="-104" y="120"/><use href="#h" x="-87" y="150"/><use href="#h" x="-69" y="180"/><use href="#h" x="-139" y="0"/><use href="#h" x="-121" y="30"/><use href="#h" x="-104" y="60"/><use href="#h" x="-87" y="90"/><use href="#h" x="-69" y="120"/><use href="#h" x="-87" y="30"/><use href="#h" x="-69" y="60"/><use href="#h" x="-52" y="30"/><use href="#h" x="-35" y="60"/><use href="#h" x="-17" y="90"/><use href="#h" x="-17" y="30"/></g>
+<g class="green"><use href="#h" x="-191" y="-30"/><use href="#h" x="-173" y="-60"/><use href="#h" x="-156" y="-30"/><use href="#h" x="-156" y="-90"/><use href="#h" x="-139" y="-60"/><use href="#h" x="-121" y="-30"/><use href="#h" x="-104" y="0"/><use href="#h" x="-139" y="-120"/><use href="#h" x="-121" y="-90"/><use href="#h" x="-87" y="-30"/><use href="#h" x="-69" y="0"/><use href="#h" x="-121" y="-150"/><use href="#h" x="-104" y="-120"/><use href="#h" x="-87" y="-90"/><use href="#h" x="-69" y="-60"/><use href="#h" x="-52" y="-30"/><use href="#h" x="-35" y="0"/><use href="#h" x="-104" y="-180"/><use href="#h" x="-87" y="-150"/><use href="#h" x="-69" y="-120"/><use href="#h" x="-52" y="-90"/><use href="#h" x="-35" y="-60"/><use href="#h" x="-69" y="-180"/><use href="#h" x="-52" y="-150"/><use href="#h" x="-35" y="-120"/></g>
+<g class="violet"><use href="#h" x="-104" y="-60"/><use href="#h" x="-17" y="-30"/><use href="#h" x="-17" y="-90"/><use href="#h" x="0" y="-60"/><use href="#h" x="17" y="-30"/><use href="#h" x="-35" y="-180"/><use href="#h" x="-17" y="-150"/><use href="#h" x="0" y="-120"/><use href="#h" x="17" y="-90"/><use href="#h" x="35" y="-60"/><use href="#h" x="0" y="-180"/><use href="#h" x="17" y="-150"/><use href="#h" x="35" y="-120"/><use href="#h" x="52" y="-90"/><use href="#h" x="35" y="-180"/><use href="#h" x="52" y="-150"/><use href="#h" x="69" y="-120"/><use href="#h" x="87" y="-90"/><use href="#h" x="69" y="-180"/><use href="#h" x="87" y="-150"/><use href="#h" x="104" y="-120"/><use href="#h" x="104" y="-180"/></g>
+<g class="gold"><use href="#h" x="35" y="0"/><use href="#h" x="52" y="-30"/><use href="#h" x="69" y="0"/><use href="#h" x="69" y="-60"/><use href="#h" x="87" y="-30"/><use href="#h" x="104" y="0"/><use href="#h" x="121" y="30"/><use href="#h" x="139" y="60"/><use href="#h" x="104" y="-60"/><use href="#h" x="121" y="-30"/><use href="#h" x="139" y="0"/><use href="#h" x="156" y="30"/><use href="#h" x="173" y="60"/><use href="#h" x="121" y="-90"/><use href="#h" x="139" y="-60"/><use href="#h" x="156" y="-30"/><use href="#h" x="173" y="0"/><use href="#h" x="191" y="30"/><use href="#h" x="121" y="-150"/><use href="#h" x="139" y="-120"/><use href="#h" x="156" y="-90"/><use href="#h" x="173" y="-60"/><use href="#h" x="191" y="-30"/><use href="#h" x="208" y="0"/></g>
+<g class="red"><use href="#h" x="-52" y="150"/><use href="#h" x="-35" y="180"/><use href="#h" x="-52" y="90"/><use href="#h" x="-35" y="120"/><use href="#h" x="-17" y="150"/><use href="#h" x="0" y="180"/><use href="#h" x="0" y="120"/><use href="#h" x="17" y="150"/><use href="#h" x="35" y="180"/><use href="#h" x="0" y="60"/><use href="#h" x="17" y="90"/><use href="#h" x="35" y="120"/><use href="#h" x="52" y="150"/><use href="#h" x="69" y="180"/><use href="#h" x="17" y="30"/><use href="#h" x="35" y="60"/><use href="#h" x="52" y="90"/><use href="#h" x="69" y="120"/><use href="#h" x="87" y="150"/><use href="#h" x="104" y="180"/><use href="#h" x="52" y="30"/><use href="#h" x="69" y="60"/><use href="#h" x="87" y="90"/><use href="#h" x="104" y="120"/><use href="#h" x="121" y="150"/><use href="#h" x="87" y="30"/><use href="#h" x="104" y="60"/><use href="#h" x="121" y="90"/><use href="#h" x="139" y="120"/><use href="#h" x="156" y="90"/></g>
+<g class="throne"><use href="#h"/><path d="M-10 7 L-12 -6 L-5 0 L0 -10 L5 0 L12 -6 L10 7 Z"/></g></svg><figcaption>127 hexagons, five colours, one throne</figcaption></figure>
+</div>
+</section>
+<section class="plain">
+<h2>Ride under your own banner</h2>
+<p>Four cloths, nine patterns, twelve colours, nineteen signs. It hangs beside your throne, stands before your castle and follows your hero into battle.</p>
+<ul class="banners" aria-label="Nine banners made in the game"><li><img src="img/banner-1.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-2.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-3.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-4.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-5.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-6.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-7.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-8.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li><li><img src="img/banner-9.webp" width="112" height="160" alt="" loading="lazy" decoding="async"></li></ul>
+</section>
+<section class="scene king">
+<picture><source media="(min-width: 760px)" srcset="img/king-wide.webp" width="1920" height="1080"><img src="img/king-tall.webp" width="1000" height="1500" alt="The Ogre King with an iron crown and an axe, torches of his army behind him" loading="lazy" decoding="async"></picture>
+<div class="words"><h2>On the last evening he stands before your gate</h2><p>He is greedy and strong, but not clever. You have had four weeks to be clever.</p></div>
+</section>
+<section class="vow">
+<img src="img/crown.webp" width="1100" height="1000" alt="A golden crown lies on the empty throne" loading="lazy" decoding="async">
+<h2>No ads. In everything that is ranked, all players start the same.</h2>
+<p>Thronehex is still being made. There is no release date yet, and nothing to buy on this page.</p>
+</section>
+</main>
+<footer>
+<nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="https://x.com/thronehex" rel="noopener">Thronehex on X</a><a href="https://kosonm.itch.io" rel="noopener">KOSON ASSETS on itch.io</a></nav>
+<p>Made by KOSON ASSETS. Write to us: <a href="mailto:thronehexgame@gmail.com">thronehexgame@gmail.com</a></p>
+<p>Graphics, sounds and code were made with the help of AI tools and finished by us.</p>
+</footer>
+</body>
+</html>
