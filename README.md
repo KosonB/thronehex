@@ -4,7 +4,7 @@
 
 **[https://thronehex.com/](https://thronehex.com/)** is a world you ride through: scroll, and twenty-eight days go by. Raise a castle, lead a battle, break a wall, hold a torch into the dark, and sit down on the throne.
 
-Thronehex is a kingdom strategy game on hexagons for Android and the Solana Seeker, by [KOSON ASSETS](https://kosonm.itch.io). **Out now:** [free demo and full game for Windows and Android](https://kosonm.itch.io/thronehex). Beta 1.0 is in review at the Solana dApp Store. News: [@thronehex](https://x.com/thronehex).
+Thronehex is a kingdom strategy game on hexagons for Windows, Android and the Solana Seeker, by [KOSON ASSETS](https://kosonm.itch.io). **Out now:** [free demo and full game for Windows and Android](https://kosonm.itch.io/thronehex). Beta 1.0 is live in the Solana dApp Store since 23 December 2026. News: [@thronehex](https://x.com/thronehex).
 
 ## How this page is made
 
