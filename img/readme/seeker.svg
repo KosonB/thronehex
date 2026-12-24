@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="46" viewBox="0 0 164 46" role="img" aria-label="Solana dApp Store">
+<title>Solana dApp Store</title>
+<path d="M8 1H156L163 8V36L156 43H8L1 36V8Z" fill="#241a32" stroke="#cf9650" stroke-width="2"/>
+<path d="M10 4H154L160 10V34L154 40H10L4 34V10Z" fill="none" stroke="#ffd681" opacity=".36"/>
+<g transform="translate(15 14) scale(0.78)" fill="#ffd681"><path d="M1 2H19L15 6H-3ZM-3 8H15L19 12H1ZM1 14H19L15 18H-3Z"/></g>
+<text x="94.0" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#fff1cb">Solana dApp Store</text>
+</svg>

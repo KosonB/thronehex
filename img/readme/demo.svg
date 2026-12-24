@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="46" viewBox="0 0 166 46" role="img" aria-label="Play the free demo">
+<title>Play the free demo</title>
+<path d="M8 1H158L165 8V36L158 43H8L1 36V8Z" fill="#ffcc66" stroke="#9b5b19" stroke-width="2"/>
+<path d="M10 4H156L162 10V34L156 40H10L4 34V10Z" fill="none" stroke="#24132a" opacity=".36"/>
+<g transform="translate(15 12) scale(1)" fill="#24132a"><path d="M1 1L16 10L1 19Z"/></g>
+<text x="95.0" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#24132a">Play the free demo</text>
+</svg>

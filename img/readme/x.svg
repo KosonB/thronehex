@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" viewBox="0 0 48 46" role="img" aria-label="X">
+<title>X</title>
+<path d="M8 1H40L47 8V36L40 43H8L1 36V8Z" fill="#241a32" stroke="#cf9650" stroke-width="2"/>
+<path d="M10 4H38L44 10V34L38 40H10L4 34V10Z" fill="none" stroke="#ffd681" opacity=".36"/>
+<g transform="translate(16 12) scale(1)" fill="#ffd681"><path d="M-1 0H5L10 7L16 0H19L11 9L19 20H13L7 12L0 20H-3L6 10ZM2 2L14 18H16L4 2Z" fill-rule="evenodd"/></g>
+
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="25" viewBox="0 0 104 25" role="img" aria-label="No trackers">
+<title>No trackers</title>
+<rect width="104" height="25" rx="4" fill="#373247"/>
+<path d="M13 6L19 9V16L13 19L7 16V9Z" fill="#ffcc72"/>
+<path d="M10 12L12 14L16 10" stroke="#3b293d" stroke-width="1.5" fill="none"/>
+<text x="25" y="17" font-size="12.5" font-weight="600" font-family="Arial, sans-serif" fill="#fff5da">No trackers</text>
+</svg>

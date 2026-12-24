@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="46" viewBox="0 0 108 46" role="img" aria-label="Website">
+<title>Website</title>
+<path d="M8 1H100L107 8V36L100 43H8L1 36V8Z" fill="#241a32" stroke="#cf9650" stroke-width="2"/>
+<path d="M10 4H98L104 10V34L98 40H10L4 34V10Z" fill="none" stroke="#ffd681" opacity=".36"/>
+<g transform="translate(15 12) scale(1)" fill="#ffd681"><g fill="none" stroke="#ffd681" stroke-width="1.5"><circle cx="8" cy="10" r="9"/><ellipse cx="8" cy="10" rx="4" ry="9"/><path d="M-1 10H17"/></g></g>
+<text x="66.0" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#fff1cb">Website</text>
+</svg>

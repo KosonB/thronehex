@@ -1,0 +1,39 @@
+name: Report a bug
+description: Tell us what went wrong in Thronehex or on the website.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Remove personal details. Send security reports privately to thronehexgame@gmail.com.
+        Never share private keys or recovery words.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did this happen?
+      options:
+        - Windows
+        - Android
+        - Solana Seeker
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Device and version
+      description: Include the game version and edition, or your browser and the page address.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Start with the screen or game mode you were in.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Tell us what you expected and what you saw instead.
+    validations:
+      required: true

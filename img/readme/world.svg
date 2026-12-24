@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="100" viewBox="0 0 650 100" role="img" aria-label="A shared seed defines the land. WebGL2 draws the world with light and weather.">
+<title>A shared seed defines the land. WebGL2 draws the world with light and weather.</title>
+<rect width="650" height="100" rx="10" fill="#20192c"/>
+<g stroke="#e9b55f" fill="none" stroke-width="2" stroke-linejoin="round">
+ <path d="M169 50H213L204 42M213 50L204 58M399 50H443L434 42M443 50L434 58"/>
+ <path d="M90 13L106 22V40L90 49L74 40V22Z M78 37L88 26L102 39M85 31L89 34L93 31"/>
+ <path d="M289 23L305 14L321 23V41L305 50L289 41Z M289 23L305 32L321 23M305 32V50"/>
+ <circle cx="542" cy="31" r="10"/><path d="M542 11V17M542 45V51M522 31H528M556 31H562M528 17L532 21M552 41L556 45M528 45L532 41M552 21L556 17"/>
+</g>
+<g fill="#fff4da" font-family="Arial, sans-serif" text-anchor="middle" font-size="22" font-weight="bold">
+ <text x="90" y="80">Same seed</text><text x="305" y="80">Hex terrain</text><text x="542" y="80">WebGL2 scene</text>
+</g>
+</svg>

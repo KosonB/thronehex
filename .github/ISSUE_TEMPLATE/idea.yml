@@ -1,0 +1,22 @@
+name: Share an idea
+description: Suggest a change to Thronehex or the website.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Send security reports privately to thronehexgame@gmail.com.
+  - type: textarea
+    id: moment
+    attributes:
+      label: What were you trying to do?
+      description: Tell us where you were in the game or on the website.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+      description: Describe how the change would help.
+    validations:
+      required: true
