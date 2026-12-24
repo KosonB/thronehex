@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* A browser that cannot draw the world gets the whole website as a plain page at once, by itself. In old JavaScript on purpose. ?world skips the check. */
+(function () {
+  if (/[?&]world/.test(location.search)) return;
+  var gone = false, seconds = 0, plain = window.plainPage = function () { if (!gone) { gone = true; location.replace('book.html'); } };
+  try { var g = document.createElement('canvas').getContext('webgl2', {failIfMajorPerformanceCaveat: true}); if (!g) return plain(); var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return plain(); }
+  window.addEventListener('error', function (e) { if (!window.ready && /app\.js/.test(e.filename || '')) plain(); });
+  var t = setInterval(function () { if (window.ready) return clearInterval(t); if (!document.hidden && ++seconds > 25) plain(); }, 1000);
+})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thronehex: twenty-eight days to the throne</title>
 <meta name="description" content="Ride through the world of Thronehex. Choose a banner, raise a castle, win a battle, break a wall and sit down on the throne. A kingdom strategy game on hexagons for Windows, Android and the Solana Seeker.">
@@ -18,7 +26,7 @@
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
-<div id="load"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="gems"></g></svg><p id="loadsay">The land is rising</p><p class="plain"><a href="book.html">Read it as a plain page</a></p></div>
+<div id="load"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="gems"></g></svg><p id="loadsay">The land is rising</p><p class="plain"><a href="book.html">Read it as a plain page</a></p><p class="legal"><span>Thronehex, a game by KOSON ASSETS</span><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="mailto:thronehexgame@gmail.com">Contact</a></p></div>
 
 <header id="top">
   <a class="mark" href="#throne" aria-label="Thronehex, to the beginning"><img src="img/icon.png" alt="" width="40" height="40"></a>
@@ -36,6 +44,7 @@
     <p class="lead">The throne is empty. Whose banner do you carry?</p>
     <div id="banners" role="group" aria-label="Choose your banner"></div>
     <p class="hint" id="ride">Scroll to ride<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></p>
+    <p class="legal"><span>A game by KOSON ASSETS</span><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="mailto:thronehexgame@gmail.com">Contact</a></p>
   </section>
 
   <section class="stop" id="days" data-from="15" data-to="22.5">
@@ -108,6 +117,7 @@
     <div class="row"><a class="go" href="https://kosonm.itch.io/thronehex" target="_blank" rel="noopener">Play the free demo</a><button class="go two" id="picture">Make my picture</button><a class="go two" id="post" target="_blank" rel="noopener">Share on X</a><button class="go two" id="fly">Fly over my land</button></div>
     <p class="live"><a class="seeker" data-store href="seeker/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 9h7.6l-1.6 1.7H6.6zM8.2 14.8h7.6l-1.6 1.7H6.6zM15.8 11.9H8.2l-1.6 1.7h7.6z" fill="currentColor" transform="translate(.8 -.6)"/></svg><span><b>Live in the Solana dApp Store</b><small>On your Seeker: open the store, search Thronehex</small></span></a></p>
     <nav class="links" aria-label="Thronehex everywhere" id="linksend"></nav>
+    <p class="legal"><span>A game by KOSON ASSETS</span><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="mailto:thronehexgame@gmail.com">Contact</a></p>
   </section>
 </main>
 

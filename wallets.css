@@ -1,0 +1,25 @@
+.box { max-width: 460px; margin: 4vh auto; padding: 24px 20px; background: #1a1222; border: 2px solid #8a5a22; border-radius: 14px; text-align: center; }
+.box h1 { margin: 0 0 8px; font-size: 2.1rem; }
+.sum { font-size: 2.2em; color: #ffd76a; margin: .2em 0; }
+/* The list of wallets */
+.pick { margin: 20px 0 8px; padding: 26px 14px 20px; background: #0c0a10; border: 1px solid #3a3148; border-radius: 28px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.pick h2 { margin: 0 auto 22px; max-width: 17em; font: 600 .95rem/1.7 ui-monospace, "Roboto Mono", "SF Mono", Menlo, Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; color: #f4f1f8; }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin: 0 0 8px; padding: 10px 18px 10px 14px; font: inherit; text-align: left; text-decoration: none; color: #f6f4fa; background: #0f0d14; border: 1px solid #2b2635; border-radius: 16px; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+.row:hover { color: #f6f4fa; background: #17131f; border-color: #e6b450; }
+.row:active { transform: scale(.985); }
+.row:disabled { opacity: .45; cursor: default; }
+.row b { flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 600; }
+.row i { font-style: normal; font-size: .9rem; color: #8d8699; white-space: nowrap; }
+.pic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #33294a; color: #ffd76a; font-weight: 700; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.more { margin: 12px auto 0; padding: 12px 24px; font: inherit; font-weight: 600; color: #f6f4fa; background: #1e1a28; border: 0; border-radius: 999px; cursor: pointer; }
+.more:hover { background: #2a2438; }
+.go { display: block; width: 100%; margin: 12px 0; padding: 16px; font: inherit; font-weight: 700; color: #fff; background: #2f8f3e; border: 2px solid #ffd76a; border-radius: 14px; text-decoration: none; cursor: pointer; }
+.go:disabled { opacity: .5; }
+.box input { width: 100%; margin: 6px 0 4px; padding: 13px; font: inherit; text-align: center; color: #ffe9b8; background: #120c18; border: 2px solid #8a5a22; border-radius: 10px; }
+#say { min-height: 1.6em; }
+#qr { width: min(250px, 74vw); margin: 0 auto; border-radius: 10px; overflow: hidden; line-height: 0; }
+summary { cursor: pointer; padding: 12px 0; color: #ffd76a; }
+code { word-break: break-all; font-size: .8em; }
+small { opacity: .85; }
+[hidden] { display: none !important; }

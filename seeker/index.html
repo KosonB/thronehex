@@ -13,6 +13,7 @@
 .sk .open { display: inline-flex; align-items: center; gap: 12px; padding: 17px 30px; border-radius: 14px; font-weight: 700; font-size: 1.16rem; color: #eafff8; text-decoration: none; background: linear-gradient(100deg, #1c5f57, #4b2c86); border: 2px solid #5fe3c6; box-shadow: 0 0 26px #5fe3c64d; } .sk .open svg { width: 30px; height: 30px; color: #8ff5dc; }
 .sk .two { display: grid; grid-template-columns: 1fr 220px; gap: 26px; align-items: center; text-align: left; margin: 30px 0; padding: 22px; border: 1.5px solid #6b5530; border-radius: 14px; background: #1a1322d9; } .sk ol { margin: 0; padding-left: 1.3em; } .sk li { margin: .5em 0; font-size: 1.08rem; } .sk .code { text-align: center; font-size: .92rem; } .sk .code svg { width: 200px; height: 200px; border-radius: 10px; display: block; margin: 0 auto 8px; }
 .sk .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0; } .sk .shots img { width: 100%; height: auto; border-radius: 12px; border: 1.5px solid #6b5530; }
+.sk .about { text-align: left; margin: 30px 0; } .sk .about h2 { margin-top: 1.2em; } .sk .about p { margin-left: 0; max-width: none; } .sk .about ul { padding-left: 1.2em; } .sk .law { display: flex; flex-wrap: wrap; gap: 10px 14px; } .sk .law a { display: inline-block; padding: 12px 18px; border: 1.5px solid #6b5530; border-radius: 12px; background: #1a1322d9; }
 .sk [hidden] { display: none !important; }
 @media (max-width: 620px) { .sk .two { grid-template-columns: 1fr; } }
 </style>
@@ -20,8 +21,9 @@
 <body>
 <main class="paper sk">
 <img class="app" src="../press/thronehex-icon-512.png" width="128" height="128" alt="The sign of Thronehex">
-<h1>Live on Solana Seeker</h1>
-<p class="sub">Thronehex is in the Solana dApp Store. A kingdom, one hero, 28 days until the Ogre King comes.</p>
+<h1>Thronehex</h1>
+<p class="sub"><strong>A turn-based kingdom strategy game on hexagons, by KOSON ASSETS.</strong><br>Ride, build, besiege. One hero, one castle, 28 days until the Ogre King comes. Live in the Solana dApp Store.</p>
+<p class="top"><a href="https://thronehex.com/terms.html">Terms of use</a> &nbsp;·&nbsp; <a href="https://thronehex.com/privacy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="mailto:thronehexgame@gmail.com">Contact</a></p>
 <p id="phone" hidden><a class="open" href="intent://details?id=com.kosonassets.thronehex#Intent;scheme=solanadappstore;S.browser_fallback_url=https%3A%2F%2Fkosonm.itch.io%2Fthronehex;end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 9h7.6l-1.6 1.7H6.6zM8.2 14.8h7.6l-1.6 1.7H6.6zM15.8 11.9H8.2l-1.6 1.7h7.6z" fill="currentColor" transform="translate(.8 -.6)"/></svg>Open in the dApp Store</a></p>
 <div class="two">
 <ol><li>Take your Seeker and open the <strong>Solana dApp Store</strong>.</li><li>Search <strong>Thronehex</strong>.</li><li>Install it and choose your banner.</li></ol>
@@ -29,6 +31,15 @@
 </div>
 <p id="other">The dApp Store lives on the phone. It has no page for browsers, so a computer or another phone can only show you the way.</p>
 <div class="shots"><img src="../press/thronehex-game-map.jpg" alt="The map of the kingdom" loading="lazy"><img src="../press/thronehex-game-battle.jpg" alt="A battle on hexagons" loading="lazy"><img src="../press/thronehex-game-siege.jpg" alt="A siege" loading="lazy"></div>
+<section class="about">
+<h2>What the game is</h2>
+<ul><li>Lead a hero over a new land in every kingdom, raise a village into a city and fight battles on hexagons</li><li>Five classes, 25 heroes, 67 creatures, 21 spells and a tale in sixteen chapters</li><li>Plays offline, alone or with friends. No account and no ads</li></ul>
+<h2>Wallet and payments</h2>
+<p>You never need a wallet to play. Connecting one is a choice: you sign one sentence, and the others see your Solana name. In the Royal Market you can buy help for your own kingdom with points from the game or with SKR, at fixed prices from $0.19 to $0.99. We never see your keys or your recovery words.</p>
+<h2>Terms, privacy and contact</h2>
+<p class="law"><a href="https://thronehex.com/terms.html">Terms of use</a><a href="https://thronehex.com/privacy.html">Privacy policy</a><a href="mailto:thronehexgame@gmail.com">thronehexgame@gmail.com</a></p>
+<p>Thronehex is made and published by KOSON ASSETS, Romania. Package name: com.kosonassets.thronehex</p>
+</section>
 <p>No Seeker? Play the <a href="https://kosonm.itch.io/thronehex">free demo for Windows and Android</a>, or <a href="../">ride through the land of Thronehex</a>.</p>
 </main>
 <footer><nav aria-label="Footer"><a href="../">Thronehex</a><a href="../introducing.html">The announcement</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></footer>
