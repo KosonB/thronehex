@@ -56,8 +56,8 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 
 | Platform | Price | State |
 | --- | --- | --- |
-| Windows | Free demo<br>Paid full game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
-| Android | Free demo<br>Paid full game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
+| Windows | Free demo<br>Full game: free until 7 January 2027, then paid | Live on [itch.io](https://kosonm.itch.io/thronehex) |
+| Android | Free demo<br>Full game: free until 7 January 2027, then paid | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.3 live |
 
 Beta 1.3 has been live since 28 December 2026. Beta 1.0 came out on 23 December.
@@ -94,7 +94,7 @@ When the real count begins, every king starts from zero.
 
 ## News and help
 
-[Announcement](https://thronehex.com/introducing.html) · [Changelog](CHANGELOG.md) · [X](https://x.com/thronehex) · [Press kit](https://thronehex.com/press.html)  
+[Announcement](https://thronehex.com/introducing.html) · [Changelog](CHANGELOG.md) · [Discord](https://discord.gg/HMWMymPXTn) · [Telegram](https://t.me/thronehex) · [X](https://x.com/thronehex) · [Press kit](https://thronehex.com/press.html)  
 [Report a bug or share an idea](CONTRIBUTING.md) · [Security](SECURITY.md) · [Email](mailto:thronehexgame@gmail.com)
 
 Made by [KOSON ASSETS](https://kosonm.itch.io), a one-person studio in Romania.
