@@ -44,11 +44,13 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 
 | Mode | What awaits you |
 | --- | --- |
-| Kingdom | Build your army before the Ogre King arrives. |
+| Kingdom | Build your army before the Ogre King arrives. Win, and rule on for up to four more ages. |
 | The Five Banners | Follow a tale in 16 chapters. |
 | Night of the Wolves | Fight 12 battles before dawn. A new night starts each day. |
 | Daily challenges | A new trial and a new map each day, the same for everyone. |
 | Local play | Two to four kings share a device or play on the same Wi-Fi. |
+| Online tables | Two to four kings meet over the internet with a code. |
+| War of the Banners | Five colours fight over 127 castles. A new war starts each week. |
 
 ## Where to play
 
@@ -56,9 +58,9 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 | --- | --- | --- |
 | Windows | Free demo<br>Paid full game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | Android | Free demo<br>Paid full game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
-| [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.0 live |
+| [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.3 live |
 
-Beta 1.0 has been live in the Solana dApp Store since 23 December 2026.
+Beta 1.3 has been live since 28 December 2026. Beta 1.0 came out on 23 December.
 
 In-game purchases can help only in your own kingdoms. They never apply where players are compared.
 
@@ -86,7 +88,7 @@ Scroll through 28 days on the site. WebGL2 draws about 4,000 hexagons in one dra
 
 ## Roadmap
 
-**Beta 1.1 is being submitted.** You’ll be able to invite friends to play online with a code, connect a wallet and meet new riders. In **War of the Banners**, five colours will fight over 127 castles. A new war will start each week.
+**Beta 1.3 is live.** Everything new is in the [changelog](CHANGELOG.md). Players gave us the ideas for Split, Upgrade, Inspect and the daily seal. [Tell us yours](CONTRIBUTING.md).
 
 When the real count begins, every king starts from zero.
 
