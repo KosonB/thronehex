@@ -5,7 +5,7 @@
 <p align="center"><strong>You have one hero, 12 steps a day and 28 days before the Ogre King arrives.</strong></p>
 
 <p align="center">
-  <a href="https://kosonm.itch.io/thronehex"><img src="img/readme/demo.svg" alt="Play the free demo"></a>
+  <a href="https://kosonm.itch.io/thronehex"><img src="img/readme/demo.svg" alt="Play it free"></a>
   <a href="https://thronehex.com/seeker/"><img src="img/readme/seeker.svg" alt="Solana dApp Store"></a>
   <a href="https://thronehex.com"><img src="img/readme/website.svg" alt="Website"></a>
   <a href="https://x.com/thronehex"><img src="img/readme/x.svg" alt="Thronehex on X"></a>
@@ -56,8 +56,8 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 
 | Platform | Price | State |
 | --- | --- | --- |
-| Windows | Free demo<br>Full game: free until 7 January 2027, then paid | Live on [itch.io](https://kosonm.itch.io/thronehex) |
-| Android | Free demo<br>Full game: free until 7 January 2027, then paid | Live on [itch.io](https://kosonm.itch.io/thronehex) |
+| Windows | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
+| Android | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.3 live |
 
 Beta 1.3 has been live since 28 December 2026. Beta 1.0 came out on 23 December.

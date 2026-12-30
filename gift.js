@@ -1,2 +1,1 @@
-// New Year's gift: until 7 January the two demo buttons lead to the full game. Afterwards they are what they were.
-if (Date.now() < Date.UTC(2027, 0, 7, 21, 59)) document.querySelectorAll('a[href="https://kosonm.itch.io/thronehex"]').forEach(a => { if (/demo/i.test(a.textContent)) a.textContent = a.classList.contains('demo') ? 'Full game free until January 7' : 'Take the full game, free until January 7'; });
+// The whole game is free since 30 December 2026. Nothing to switch any more; the file stays because old pages ask for it.
