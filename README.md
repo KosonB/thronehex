@@ -56,6 +56,7 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 
 | Platform | Price | State |
 | --- | --- | --- |
+| Browser | Free, nothing to download | [Play now](https://kosonm.itch.io/thronehex-browser) |
 | Windows | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | Android | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.3 live |
