@@ -1,5 +1,63 @@
 # Thronehex updates
 
+## Beta 1.4 · 2 January 2027
+
+Live on [itch.io](https://kosonm.itch.io/thronehex) and [in your browser](https://kosonm.itch.io/thronehex-browser). It comes to the [Solana dApp Store](https://thronehex.com/seeker/) as soon as the review there is done. Ten of these things in a film of 80 seconds: [thronehex.com/1.4](https://thronehex.com/1.4/).
+
+### Run, or be hunted
+
+- From the second week on the other king rides after you as long as he is stronger. One day before he can strike, always, a horn sounds and the land he can reach is red. Ride out of it, or home. When he is weaker, he keeps away and gathers troops.
+- His castle is well guarded. When it falls, another king rides in with the next age, about as strong as you.
+- In the second half of an age the Ogre King leaves his castle with his army and comes nearer every day, until he stands before your gate on the last evening.
+- Tap an enemy on the map: a plate beside him says how strong he is, however far away. Tap the plate to look at his army.
+- From the second week on, weak guards gather more troops every Monday when your army is strong. A small army changes nothing.
+
+### A reign of 88 days
+
+- The first age has 28 days, every later one 15. An age that is running keeps its days.
+- In the last two ages you can burn siege towers on the road, win a third king with gold, a favor or a duel, and answer the envoy of the Ogre King. One page shows what each deed takes away from the last siege.
+- After five ages you may rule on without an end.
+
+### Five new castles
+
+- All five castles are new and larger: the fortress of the Commander, the cliff of the Storm Mage, the church of the Priest, the town of the Merchant, the logs of the Ranger. You see them on the map, in the town and behind the walls in a siege.
+
+### Arena
+
+- Arena: Who wins? Choose any two armies and tap Fight! You watch one battle, and the game counts 200 more behind it.
+- Question of the day: how many chickens beat one ice troll? A new question every day, the same for everybody, and three tries. The closer your best try, the more Throne points: 10 to 60, and up to 35 more for days in a row. You may miss one day.
+
+### A new beginning
+
+- Goblins run at your bowmen, a giant walks toward your farmers: your first tap decides whom you save. Your first kingdom lasts seven days, with one possible next step at a time. "No tips" switches the tips off.
+- Everybody plays under a name. One is ready for you, and you can change it or leave the Hall of Kings in Settings.
+- Your kingdom, today's question and every way to play stand on one page.
+
+### Heroes trade
+
+- Tap your other hero on the map. The two ride together, and troops and items change hands: one group, half of it, or the whole army. One soldier always stays.
+
+### Taps that hit
+
+- The hexagon lights up under your finger. Slide to correct, lift to give the order, slide off the field to take it back. A touch on a creature means the creature. On a phone the hexagons are taller.
+
+### The old names
+
+- 40 creatures tell you their name in the old Romanian tales, how to say it, and a story.
+
+### Also new
+
+- Battles have their hour: morning, evening sun, long shadows. "Calm battles" in Settings keeps them quiet.
+- Chapter goals show their steps and what is missing. Missions stand on one page. The War of the Banners tells you who came and who fell first.
+- The browser version is the whole game now. A faster start everywhere.
+
+### Repaired
+
+- Messages no longer cover your troops and their numbers.
+- With a connected wallet you get straight into the Hall of Kings.
+- In the Night, a wolf that comes back tells you why. Sylra's Ambush says for whom it counts.
+- People who walk past your castle no longer catch the finger that was meant for the gate.
+
 ## Beta 1.3 · 28 December 2026
 
 Live in the [Solana dApp Store](https://thronehex.com/seeker/) and on [itch.io](https://kosonm.itch.io/thronehex).

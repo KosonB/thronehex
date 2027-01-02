@@ -5,7 +5,7 @@
 <p align="center"><strong>You have one hero, 12 steps a day and 28 days before the Ogre King arrives.</strong></p>
 
 <p align="center">
-  <a href="https://kosonm.itch.io/thronehex"><img src="img/readme/demo.svg" alt="Play it free"></a>
+  <a href="https://kosonm.itch.io/thronehex"><img src="img/readme/play.svg" alt="Play it free"></a>
   <a href="https://thronehex.com/seeker/"><img src="img/readme/seeker.svg" alt="Solana dApp Store"></a>
   <a href="https://thronehex.com"><img src="img/readme/website.svg" alt="Website"></a>
   <a href="https://x.com/thronehex"><img src="img/readme/x.svg" alt="Thronehex on X"></a>
@@ -56,12 +56,12 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 
 | Platform | Price | State |
 | --- | --- | --- |
-| Browser | Free, nothing to download | [Play now](https://kosonm.itch.io/thronehex-browser) |
+| Browser | Free, the whole game, nothing to download | [Play now](https://kosonm.itch.io/thronehex-browser) |
 | Windows | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | Android | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
-| [Solana Seeker](https://thronehex.com/seeker/) | See store | Beta 1.3 live |
+| [Solana Seeker](https://thronehex.com/seeker/) | See store | Live, Beta 1.4 in review |
 
-Beta 1.3 has been live since 28 December 2026. Beta 1.0 came out on 23 December.
+Beta 1.4 has been live since 2 January 2027. Beta 1.0 came out on 23 December 2026. [Ten new things in 80 seconds](https://thronehex.com/1.4/).
 
 In-game purchases can help only in your own kingdoms. They never apply where players are compared.
 
@@ -89,7 +89,7 @@ Scroll through 28 days on the site. WebGL2 draws about 4,000 hexagons in one dra
 
 ## Roadmap
 
-**Beta 1.3 is live.** Everything new is in the [changelog](CHANGELOG.md). Players gave us the ideas for Split, Upgrade, Inspect and the daily seal. [Tell us yours](CONTRIBUTING.md).
+**Beta 1.4 is live.** Everything new is in the [changelog](CHANGELOG.md). Players gave us the ideas for the hunt, the new castles, the trade of heroes and the taller hexagons. [Tell us yours](CONTRIBUTING.md).
 
 When the real count begins, every king starts from zero.
 
