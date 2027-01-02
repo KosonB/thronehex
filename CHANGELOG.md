@@ -2,7 +2,7 @@
 
 ## Beta 1.4 · 2 January 2027
 
-Live on [itch.io](https://kosonm.itch.io/thronehex) and [in your browser](https://kosonm.itch.io/thronehex-browser). It comes to the [Solana dApp Store](https://thronehex.com/seeker/) as soon as the review there is done. Ten of these things in a film of 80 seconds: [thronehex.com/1.4](https://thronehex.com/1.4/).
+Live on [itch.io](https://kosonm.itch.io/thronehex) and [in your browser](https://kosonm.itch.io/thronehex-browser). On the [Solana Seeker](https://thronehex.com/seeker/) the update follows soon. Ten of these things in a film of 80 seconds: [thronehex.com/1.4](https://thronehex.com/1.4/).
 
 ### Run, or be hunted
 

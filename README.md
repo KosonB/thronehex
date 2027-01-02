@@ -59,7 +59,7 @@ Discover 67 creatures and 21 spells. Play offline without an account.
 | Browser | Free, the whole game, nothing to download | [Play now](https://kosonm.itch.io/thronehex-browser) |
 | Windows | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
 | Android | Free, the whole game | Live on [itch.io](https://kosonm.itch.io/thronehex) |
-| [Solana Seeker](https://thronehex.com/seeker/) | See store | Live, Beta 1.4 in review |
+| [Solana Seeker](https://thronehex.com/seeker/) | See store | Live, update to 1.4 soon |
 
 Beta 1.4 has been live since 2 January 2027. Beta 1.0 came out on 23 December 2026. [Ten new things in 80 seconds](https://thronehex.com/1.4/).
 
